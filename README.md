@@ -1,0 +1,50 @@
+Disclaimer: Open-source software for educational and tax-lot modeling purposes only; not financial, investment, or tax advice.
+
+# Brokerage Tax-Aware Portfolio Desk (`v1.0.0`)
+
+**Compatibility:** FIFO and specific-lot (SpecID) notes from the original desk are kept below.
+
+**Contract-Bound Execution & Lot-Selection Engine for Long-Term Capital Gains (LTCG) Optimization and Tax-Loss Harvesting (TLH).**
+
+---
+
+## Architectural Role
+
+This repository is the **downstream execution desk** designed to consume verified `nbg.handoff/1` contracts emitted by **No Bullshit Goggles**.
+
+It enforces three hard safety boundaries:
+1. **No Unverified Execution:** Every optimization run requires an unexpired, schema-validated `nbg.handoff/1` contract (`contracts/active-handoff.json`).
+2. **Null-Fill Prohibition (`GAP` Back-Channel):** Whenever a contract parameter (such as live `lot_ids`, `account_scope`, or `target_cash_raise`) is `null`, the desk halts and emits a typed `GAP` request rather than guessing or defaulting to FIFO lot selection.
+3. **Human-in-the-Loop Staging (`irreversible: true`):** Capabilities are intersected with `["read", "compute", "stage"]`. The desk outputs a deterministic trade-staging plan and a brokerage order-preview payload—never live autonomous order execution without explicit human confirmation.
+
+---
+
+## Repository Structure
+
+```text
+brokerage-tax-desk/
+├── README.md                        # Desk architecture, tax rules, and GAP protocol
+├── SKILL.md                         # Agent execution harness for brokerage lot optimization
+├── contracts/
+│   └── active-handoff.json          # Bound nbg.handoff/1 contract from No Bullshit Goggles
+├── rules/
+│   ├── ltcg-and-tlh-policy.md       # IRS Pub 550 / IRC Sec 1091 rules & lot-ranking hierarchy
+│   └── brokerage-api-notes.md          # Brokerage OAuth 1.0a & Order Preview lot-ID requirements
+├── scripts/
+│   └── lot_optimizer.py             # Deterministic tax-lot ranker, wash-sale checker & GAP emitter
+└── data/
+    └── sample-tax-lots.json         # Sample lot ledger for offline dry-run simulation
+```
+
+---
+
+## Quickstart (Dry-Run Simulation)
+
+Run the deterministic lot optimizer against the sample lot ledger to inspect `GAP` detection, 61-day wash-sale filtering, and LTCG/TLH cash-raise ranking:
+
+```bash
+python3 scripts/lot_optimizer.py \
+  --contract contracts/active-handoff.json \
+  --lots data/sample-tax-lots.json \
+  --cash-needed 5000
+```

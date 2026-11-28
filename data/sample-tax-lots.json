@@ -1,0 +1,51 @@
+{
+  "account_id": "BROKER-INDIV-XXXX",
+  "external_ira_and_spousal_tx_verified": false,
+  "recent_acquisitions": [
+    {
+      "symbol": "NVDA",
+      "date": "2026-11-10",
+      "account": "BROKER-INDIV-XXXX",
+      "shares": 5,
+      "type": "BUY"
+    }
+  ],
+  "lots": [
+    {
+      "lot_id": "LOT-101",
+      "symbol": "INTC",
+      "acquired_date": "2025-04-15",
+      "quantity": 100,
+      "cost_basis_per_share": 34.50,
+      "current_price": 24.00,
+      "drip_enabled": false
+    },
+    {
+      "lot_id": "LOT-102",
+      "symbol": "NVDA",
+      "acquired_date": "2025-02-10",
+      "quantity": 20,
+      "cost_basis_per_share": 148.00,
+      "current_price": 135.00,
+      "drip_enabled": false
+    },
+    {
+      "lot_id": "LOT-103",
+      "symbol": "AAPL",
+      "acquired_date": "2024-06-01",
+      "quantity": 30,
+      "cost_basis_per_share": 185.00,
+      "current_price": 230.00,
+      "drip_enabled": false
+    },
+    {
+      "lot_id": "LOT-104",
+      "symbol": "MSFT",
+      "acquired_date": "2026-06-15",
+      "quantity": 15,
+      "cost_basis_per_share": 410.00,
+      "current_price": 445.00,
+      "drip_enabled": false
+    }
+  ]
+}

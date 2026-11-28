@@ -1,0 +1,75 @@
+{
+  "contract": "nbg.handoff/1",
+  "verification_id": "7f3c9a12-4b8e-4d1a-9f6e-202611270001",
+  "verified_at": "2026-11-27T18:30:00Z",
+  "expires_at": "2026-12-04T18:30:00Z",
+  "grade": "REAL_TAXED",
+  "rule": {
+    "id": "brokerage.tlh_and_ltcg_lot_selection",
+    "parameters": {
+      "account_scope": null,
+      "target_cash_raise": null,
+      "lot_ids": null,
+      "wash_sale_window_days": 61,
+      "ltcg_min_holding_days": 366,
+      "cross_account_ira_check_required": true
+    },
+    "preconditions": [
+      "all parameter fields currently null must be resolved via live GAP bind before staging",
+      "for LTCG harvest: lot.holding_days >= 366",
+      "for TLH harvest: lot.unrealized_gain_loss < 0",
+      "no substantially identical purchase across taxable, IRA, Roth IRA, or spousal accounts within 30 calendar days before or after trade date",
+      "DRIP (automatic dividend reinvestment) checked for 30-day window overlap"
+    ],
+    "halt_on": [
+      "any required parameter remains null at execution bind time",
+      "Brokerage order-preview API omits specific tax-lot IDs (prevents default FIFO execution)",
+      "wash_sale_window_overlap == true across any linked or IRA account",
+      "contract expires_at < current_utc_timestamp"
+    ]
+  },
+  "assumptions": {
+    "confirmed": [
+      {
+        "claim": "Long-term capital gains rate requires holding an asset for more than 1 year (366+ days).",
+        "source_id": "IRS-PUB-550-CH4",
+        "tier": "T0-third-party"
+      },
+      {
+        "claim": "IRC Section 1091 disallows loss deduction if a substantially identical security is acquired within a 61-day window (30 days before through 30 days after sale date), including across IRAs.",
+        "source_id": "IRC-SEC-1091-IRS-PUB-550",
+        "tier": "T0-third-party"
+      },
+      {
+        "claim": "The brokerage order-preview API requires explicit tax-lot specification or defaults to the account tax-lot method.",
+        "source_id": "BROKERAGE-ORDER-API-V1",
+        "tier": "T0-self"
+      }
+    ],
+    "unconfirmed": [
+      {
+        "claim": "User's live brokerage tax-lot inventory, cost basis, and active DRIP settings",
+        "must_revalidate": true
+      },
+      {
+        "claim": "External IRA or spousal account transactions (held outside this brokerage) within the 61-day wash-sale window",
+        "must_revalidate": true
+      }
+    ]
+  },
+  "permissions": {
+    "capabilities": ["read", "compute", "stage"],
+    "max_notional": 25000.0,
+    "max_actions": 5,
+    "irreversible": true
+  },
+  "provenance": {
+    "bundle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_ids": [
+      "IRS-PUB-550-CH4",
+      "IRC-SEC-1091-IRS-PUB-550",
+      "BROKERAGE-ORDER-API-V1"
+    ]
+  },
+  "advisory_rationale": "Verified tax-lot selection rules for the brokerage tax desk. Downstream execution must bind live lots and run cross-account wash-sale checks before staging preview orders."
+}
