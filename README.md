@@ -48,3 +48,6 @@ python3 scripts/lot_optimizer.py \
   --lots data/sample-tax-lots.json \
   --cash-needed 5000
 ```
+
+> **About the sample contract:** the handoff contract in `contracts/` is a reference sample fixture. Its `expires_at` (2026-12-04) is enforced on purpose: after that date the validator rejects it with "Contract expired", which is the system working as designed. To run the demo later, set `expires_at` to a future date. The provenance hash covers the rule, assumptions and sources, not the dates, so it stays valid.
+
