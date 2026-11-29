@@ -1,13 +1,8 @@
-# Brokerage Developer API & Order Staging Notes (`T0-self`)
+# Brokerage API Requirements (broker-neutral, `T0-self`)
 
-- **Authentication Lifecycle:** Your brokerage's developer API uses OAuth 1.0a. Access
-  tokens become inactive after 2 hours of inactivity (requires `/oauth/renew_access_token`)
-  and expire daily at midnight US Eastern Time.
-- **Specific Tax-Lot Order Requirement:** Under the brokerage order-preview API (`PlaceChangedOrder` /
-  `PreviewEquityOrder`), specific tax-lot IDs (`lotId` + `quantity`) must be
-  explicitly passed in the order payload when executing specific-ID lot
-  selection; otherwise the brokerage applies the account's default tax-lot accounting
-  method (typically FIFO).
-- **Two-Step Execution Flow:** Always call `preview` first (`capabilities: ["read", "compute", "stage"]`)
-  to obtain a `previewId` and inspect estimated commission/fees before asking
-  the user for the human acknowledgment token required by `irreversible: true`.
+> ARCHIVED prototype notes. Not financial advice. Confirm everything below in your own broker's official API documentation.
+
+- **Authentication:** Your broker's API has its own sign-in and token lifecycle (how long a token lasts, when it must be renewed). Confirm it in your broker's docs; do not assume.
+- **Explicit tax lots:** The order *preview* and order *place* calls must both accept explicit lot IDs and quantities for specific-ID lot selection. If they do not, the broker will apply the account's default lot method (often FIFO), so halt instead of staging.
+- **New order, not a change:** Use your broker's call for previewing a *new* order. A "change order" call modifies an existing order and is the wrong call here.
+- **Two steps, human in the middle:** Preview first, show the estimated fees and lots to a human, and only a human places the order.

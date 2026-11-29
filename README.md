@@ -1,3 +1,10 @@
+> [!WARNING]
+> **ARCHIVED: early prototype. No longer maintained.**
+> This repository is **not tax, investment, or financial advice** and has **not been reviewed by a CPA, EA, or attorney**.
+> Its tax-lot logic is known to be wrong in several cases (holding periods across leap years, "substantially identical" securities, partial wash sales, ESPP/RSU lots), and it does not enforce its own contract.
+> **Do not use it with real accounts or real money.**
+> It is superseded by **[`action-gate`](../action-gate)**, a domain-agnostic, stage-only safety gate. The history is kept here for reference only.
+
 Disclaimer: Open-source software for educational and tax-lot modeling purposes only; not financial, investment, or tax advice.
 
 # Brokerage Tax-Aware Portfolio Desk (`v1.0.0`)
