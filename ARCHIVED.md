@@ -15,6 +15,6 @@ An outside review (Consultant Brief, Nov 28, 2026) found that:
 
 ## What replaces it
 
-[`action-gate`](../action-gate): a small, domain-agnostic, stage-only gate. It validates a signed contract first, halts with zero staged actions when anything required is missing or unverified, enforces `max_notional` and `max_actions` in code, and never executes anything. It does no tax math.
+`action-gate` (new sibling repo): a small, domain-agnostic, stage-only gate. It validates a signed contract first, halts with zero staged actions when anything required is missing or unverified, enforces `max_notional` and `max_actions` in code, and never executes anything. It does no tax math.
 
 The code and git history here are left unchanged so the review stays reproducible.
