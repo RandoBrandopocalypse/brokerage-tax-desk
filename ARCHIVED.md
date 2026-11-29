@@ -15,6 +15,6 @@ An outside review (Consultant Brief, Nov 28, 2026) found that:
 
 ## What replaces it
 
-`action-gate` (new sibling repo): a small, domain-agnostic, stage-only gate. It validates a signed contract first, halts with zero staged actions when anything required is missing or unverified, enforces `max_notional` and `max_actions` in code, and never executes anything. It does no tax math.
+`virgil-gate` (new sibling repo): a small, domain-agnostic, stage-only gate. It validates a signed contract first, halts with zero staged actions when anything required is missing or unverified, enforces `max_notional` and `max_actions` in code, and never executes anything. It does no tax math.
 
-The code and git history here are left unchanged so the review stays reproducible.
+The code is left unchanged so the review stays reproducible. The git history was rewritten once, before the v1.1.0 release, only to remove tool co-author and session-link lines from two commit messages; no file contents changed. `nbg.handoff/1` in the code and sample contract is the v1.0 name of what is now `source-check.handoff/1`. This repo is part of the keymaker portfolio as an archived prototype.

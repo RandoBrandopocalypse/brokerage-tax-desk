@@ -16,6 +16,13 @@ class ArchivedTests(unittest.TestCase):
     def test_archived_md_exists(self):
         self.assertTrue((REPO / "ARCHIVED.md").exists())
 
+    def test_notice_names_the_renamed_successor(self):
+        for name in ("README.md", "SKILL.md", "ARCHIVED.md"):
+            t = (REPO / name).read_text(encoding="utf-8")
+            with self.subTest(name):
+                self.assertIn("virgil-gate", t)
+                self.assertNotIn("action-gate", t)
+
 
 if __name__ == "__main__":
     unittest.main()

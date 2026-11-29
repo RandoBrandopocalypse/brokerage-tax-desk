@@ -3,7 +3,7 @@
 > This repository is **not tax, investment, or financial advice** and has **not been reviewed by a CPA, EA, or attorney**.
 > Its tax-lot logic is known to be wrong in several cases (holding periods across leap years, "substantially identical" securities, partial wash sales, ESPP/RSU lots), and it does not enforce its own contract.
 > **Do not use it with real accounts or real money.**
-> It is superseded by **`action-gate`** (new sibling repo), a domain-agnostic, stage-only safety gate. The history is kept here for reference only.
+> It is superseded by **`virgil-gate`** (new sibling repo), a domain-agnostic, stage-only safety gate. The history is kept here for reference only.
 
 Disclaimer: Open-source software for educational and tax-lot modeling purposes only; not financial, investment, or tax advice.
 
@@ -15,7 +15,7 @@ Disclaimer: Open-source software for educational and tax-lot modeling purposes o
 
 ## Architectural Role
 
-This repository is the **downstream execution desk** designed to consume verified `nbg.handoff/1` contracts emitted by **No Bullshit Goggles**.
+This repository is the **downstream execution desk** designed to consume verified `nbg.handoff/1` contracts emitted by **source-check (formerly No Bullshit Goggles)** (`nbg.handoff/1` is the v1.0 name of today's `source-check.handoff/1`).
 
 It enforces three hard safety boundaries:
 1. **No Unverified Execution:** Every optimization run requires an unexpired, schema-validated `nbg.handoff/1` contract (`contracts/active-handoff.json`).
@@ -31,7 +31,7 @@ brokerage-tax-desk/
 ├── README.md                        # Desk architecture, tax rules, and GAP protocol
 ├── SKILL.md                         # Agent execution harness for brokerage lot optimization
 ├── contracts/
-│   └── active-handoff.json          # Bound nbg.handoff/1 contract from No Bullshit Goggles
+│   └── active-handoff.json          # Bound nbg.handoff/1 contract from source-check (formerly No Bullshit Goggles)
 ├── rules/
 │   ├── ltcg-and-tlh-policy.md       # IRS Pub 550 / IRC Sec 1091 rules & lot-ranking hierarchy
 │   └── brokerage-api-notes.md          # Brokerage API & Order Preview lot-ID requirements
