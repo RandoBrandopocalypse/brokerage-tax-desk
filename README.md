@@ -36,7 +36,7 @@ brokerage-tax-desk/
 │   └── active-handoff.json          # Bound nbg.handoff/1 contract from No Bullshit Goggles
 ├── rules/
 │   ├── ltcg-and-tlh-policy.md       # IRS Pub 550 / IRC Sec 1091 rules & lot-ranking hierarchy
-│   └── brokerage-api-notes.md          # Brokerage OAuth 1.0a & Order Preview lot-ID requirements
+│   └── brokerage-api-notes.md          # Brokerage API & Order Preview lot-ID requirements
 ├── scripts/
 │   └── lot_optimizer.py             # Deterministic tax-lot ranker, wash-sale checker & GAP emitter
 └── data/
