@@ -9,8 +9,6 @@ Disclaimer: Open-source software for educational and tax-lot modeling purposes o
 
 # Brokerage Tax-Aware Portfolio Desk (`v1.0.0`)
 
-**Compatibility:** FIFO and specific-lot (SpecID) notes from the original desk are kept below.
-
 **Contract-Bound Execution & Lot-Selection Engine for Long-Term Capital Gains (LTCG) Optimization and Tax-Loss Harvesting (TLH).**
 
 ---
